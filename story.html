@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Story | SUMMON</title>
+    <meta name="description" content="What SUMMON is and why it exists." />
+    <link rel="icon" href="./assets/logo/summon-logo-black-transparent.png" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body data-page="story">
+    <header class="site-header" data-header>
+      <a class="brand-mark" href="./index.html" aria-label="SUMMON home"><span aria-hidden="true"></span></a>
+      <nav class="desktop-nav" aria-label="Primary">
+        <a href="./index.html">Home</a>
+        <a href="./product-space.html">Product</a>
+        <a href="./projects.html">Projects</a>
+        <a href="./story.html" aria-current="page">Story</a>
+        <a href="./visit.html">Visit</a>
+      </nav>
+      <button class="menu-button" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu" data-menu-button>
+        <span></span><span></span>
+      </button>
+    </header>
+
+    <aside class="mobile-menu" id="mobile-menu" aria-hidden="true" data-mobile-menu>
+      <div class="mobile-menu-top">
+        <a class="brand-mark" href="./index.html" aria-label="SUMMON home"><span aria-hidden="true"></span></a>
+        <button type="button" data-menu-close>Close</button>
+      </div>
+      <nav aria-label="Mobile primary">
+        <a href="./index.html">Home</a>
+        <a href="./product-space.html">Product</a>
+        <a href="./projects.html">Projects</a>
+        <a href="./story.html" aria-current="page">Story</a>
+        <a href="./visit.html">Visit</a>
+      </nav>
+      <p>Skateboarding, Space, Culture.</p>
+    </aside>
+
+    <main>
+      <section class="page-hero story-hero">
+        <div>
+          <p class="eyebrow">Origin</p>
+          <h1>Born from a skate spot in Guangzhou.</h1>
+          <p class="story-origin-copy">
+            SUMMON started with a physical skate space. From daily sessions, it grew into
+            training, events, video, community and selected products.
+          </p>
+        </div>
+        <figure>
+          <img src="./assets/images/story/summon-origin-02.png" alt="SUMMON skate space origin" />
+        </figure>
+      </section>
+
+      <section class="story-block section-pad">
+        <p class="section-label">What is SUMMON</p>
+        <p>
+          A skateboarding-based cultural platform built around a real place:
+          skatepark, training, events, apparel and community.
+        </p>
+      </section>
+
+      <section class="keywords section-pad">
+        <p class="section-label">What we do</p>
+        <div>
+          <span>Skatepark</span>
+          <span>Training</span>
+          <span>Events</span>
+          <span>Apparel</span>
+          <span>Community</span>
+        </div>
+      </section>
+
+      <section class="section-pad">
+        <div class="section-heading">
+          <p class="section-label">Origin Images</p>
+        </div>
+        <div class="moment-grid" data-render="moments"></div>
+      </section>
+    </main>
+
+    <footer class="site-footer" data-render="footer"></footer>
+
+    <script src="./data.js"></script>
+    <script src="./script.js"></script>
+  </body>
+</html>

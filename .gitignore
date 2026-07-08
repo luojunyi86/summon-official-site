@@ -1,0 +1,8 @@
+.DS_Store
+.env
+.env.*
+
+.venv/
+.playwright-cli/
+tmp/
+output/
