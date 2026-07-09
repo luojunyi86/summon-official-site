@@ -3,3 +3,5 @@ dist/
 *.tsbuildinfo
 output/
 .playwright-cli/
+.venv/
+tmp/
