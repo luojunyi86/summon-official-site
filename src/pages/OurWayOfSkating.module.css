@@ -1,0 +1,68 @@
+.page {
+  --way-yellow: #f2d72e;
+  --way-red: #e5482d;
+  --way-blue: #1f57d6;
+  --way-green: #4fae56;
+  --way-cream: #f2e9d8;
+  --way-black: #111;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
+  color: var(--way-black);
+}
+
+.realityBreak {
+  position: relative;
+  min-height: min(110svh, 980px);
+  margin: 14px;
+  overflow: hidden;
+  border: 2px solid var(--way-black);
+  border-radius: 26px;
+  background: var(--way-cream);
+}
+
+.realityBreak img {
+  width: 100%;
+  height: min(104svh, 930px);
+  display: block;
+  object-fit: cover;
+  object-position: center 54%;
+}
+
+.realityBreak::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, transparent 55%, rgba(0, 0, 0, .58));
+}
+
+.realityBreak figcaption {
+  position: absolute;
+  z-index: 1;
+  right: 28px;
+  bottom: 28px;
+  left: 28px;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  color: white;
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: .08em;
+}
+
+@media (max-width: 767px) {
+  .realityBreak {
+    min-height: 72svh;
+    margin: 8px;
+    border-radius: 19px;
+  }
+
+  .realityBreak img { height: 72svh; object-position: 55% center; }
+  .realityBreak figcaption { right: 16px; bottom: 16px; left: 16px; flex-direction: column; gap: 4px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page { scroll-behavior: auto; }
+}

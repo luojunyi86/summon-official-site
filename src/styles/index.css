@@ -1057,6 +1057,7 @@ h3 { font-size: clamp(24px, 3vw, 44px); line-height: 1; }
 }
 
 @media (max-width: 767px) {
+  body.our-way-page-active .mobile-bottom-cta { display: none; }
   body { background-size: 30px 30px; }
   .sidebar-nav { display: none; }
   .site-main { width: 100%; margin-left: 0; padding: 66px 0 78px; }

@@ -1,34 +1,14 @@
-# Units.gr Clone Topology For SUMMON
+# Our Way of Skating — Page Topology
 
-## Source
-- URL: `https://units.gr/en`
-- Desktop viewport captured: `1440x1000`
-- Mobile viewport captured: `390x844`
-- Reference screenshots: `docs/design-references/units-*.png`
+Route scope: `/our-way-of-skating` only. Shared `MainLayout`, `SidebarNav`, `MobileNav`, language display, routing, global font, and `WeChatModal` are immutable.
 
-## Page Structure
-1. Fixed left navigation with logo, four colored route cards, booking CTA, language/social blocks.
-2. Full-viewport rounded hero image with centered white headline, supporting copy, black pill CTA.
-3. Location block using a yellow information panel plus a large visual/map panel.
-4. Red ticker marquee with service keywords.
-5. Large all-inclusive content grid: oversized red intro card, stacked image cards, colored feature cards.
-6. Blue ticker marquee.
-7. Space/unit description: bordered copy card with icon feature list and paired visual card.
-8. Community triptych: image, red copy card, image.
-9. Blue "What defines us" strip with arrow icons.
-10. Three pixel-grid definition cards.
-11. Instagram/gallery strip.
-12. Newsletter footer on grid background with oversized logo.
+1. `WayHero` — 100svh yellow grid entry, giant two-line title, one pixel skateboard graphic, scroll exit parallax.
+2. `WayOpeningStatement` — red/orange 100svh definition; title, Chinese statement, then English support appear in sequence.
+3. `SkatingPhilosophy` — red long-scroll sticky manifesto; six lines activate one by one and drive six real-photo/pixel visual states.
+4. `ExperienceShowcase` — cream grid long-scroll stage; one dominant image/content panel with 01–06 index, no equal-weight six-card grid.
+5. `DefinesSummon` — blue title field followed by three poster-scale People / Space / Culture cards with large imagery/icons and short bilingual copy.
+6. `DifferenceStack` — cream/yellow title lead-in followed by four sticky stacked cards; later cards cover earlier cards.
+7. `CommunityCTA` — red community close with one primary CTA and “Book your session” as a secondary text link.
+8. `SummonBrandFooter` — cream grid footer with large animated pixel skateboard/motion trail echoing the Hero.
 
-## SUMMON Mapping
-- "Student Homes" becomes SUMMON skate/community space.
-- "Book your Unit" becomes `Book your Session`.
-- Unit amenities become course, safety, event, and community supports.
-- Original property photography is replaced with SUMMON venue and 2025 skate day photos.
-- Original map is replaced with a local venue/space panel to avoid embedding Google Maps without a configured key.
-
-## Interaction Model
-- Navigation: existing React Router links and booking modal.
-- Marquees: time-driven CSS animation.
-- CTAs: route links or booking modal.
-- Mobile: one-column content stack, existing mobile menu, bottom booking CTA.
+Desktop interaction model: native scroll + GSAP ScrollTrigger for pinned/highlight/swap/stack motion. Mobile: normal document flow, short reveals, no long pins. Reduced motion: all content visible, no scrubbing/pinning.
