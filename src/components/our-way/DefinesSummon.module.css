@@ -1,0 +1,73 @@
+.root { margin: 14px; }
+.heading {
+  position: relative;
+  display: flex;
+  min-height: 88svh;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(28px, 5vw, 76px);
+  overflow: hidden;
+  border: 2px solid var(--ink, #111);
+  border-radius: 26px;
+  background: var(--blue, #1ab8ff);
+}
+.heading > p { position: absolute; top: clamp(28px, 4vw, 52px); margin: 0; font-size: 12px; font-weight: 900; letter-spacing: .09em; }
+.heading h2 { position: relative; z-index: 1; max-width: 9ch; margin: 0; font-size: clamp(64px, 9vw, 146px); line-height: .84; letter-spacing: -.055em; }
+.bigPixel { position: absolute; right: 5%; bottom: 9%; display: grid; grid-template-columns: repeat(3, clamp(28px, 4vw, 70px)); gap: clamp(5px, .7vw, 12px); transform: rotate(-9deg); }
+.bigPixel i { aspect-ratio: 1; border: 2px solid #111; background: #f8d82f; }
+.bigPixel i:nth-child(2), .bigPixel i:nth-child(4), .bigPixel i:nth-child(9) { visibility: hidden; }
+.bigPixel i:nth-child(5) { background: #ff5038; }
+.bigPixel i:nth-child(7) { background: #57d763; }
+
+.posters { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; padding-top: 14px; }
+.poster {
+  display: grid;
+  grid-template-rows: auto minmax(0, 58%) 1fr;
+  min-height: 72svh;
+  overflow: hidden;
+  border: 2px solid var(--ink, #111);
+  border-radius: 24px;
+  background: var(--cream, #fff8e8);
+  transition: transform 240ms cubic-bezier(.22,1,.36,1);
+  will-change: transform, opacity, clip-path;
+}
+.poster:hover { transform: translateY(-4px); }
+.people { background: var(--yellow, #f8d82f); }
+.space { background: var(--cream, #fff8e8); }
+.culture { background: var(--red, #ff5038); }
+.poster > header { display: grid; grid-template-columns: auto 1fr; gap: 18px; align-items: start; padding: clamp(18px, 2vw, 30px); }
+.poster > header > span { font-size: 13px; font-weight: 900; }
+.poster h3 { margin: 0; font-size: clamp(38px, 4vw, 66px); line-height: .88; letter-spacing: -.045em; }
+.poster h3 small { display: block; margin-top: 9px; font-size: 17px; letter-spacing: 0; }
+.poster figure { position: relative; min-height: 0; margin: 0; overflow: hidden; border-block: 2px solid var(--ink, #111); }
+.poster img { width: 100%; height: 100%; object-fit: cover; transition: transform 300ms cubic-bezier(.22,1,.36,1); }
+.poster:hover img { transform: scale(1.02); }
+.copy { align-self: end; padding: clamp(18px, 2vw, 28px); }
+.copy p { margin: 0 0 8px; font-size: clamp(14px, 1.15vw, 18px); line-height: 1.43; font-weight: 700; }
+.copy p[lang="en"] { font-size: clamp(12px, .9vw, 14px); font-weight: 600; opacity: .68; }
+.pixelMark { position: absolute; right: 16px; bottom: 16px; display: grid; grid-template-columns: repeat(3, 18px); gap: 4px; padding: 9px; border: 2px solid #111; background: #fff8e8; }
+.pixelMark i { width: 18px; height: 18px; background: #111; transition: transform 240ms ease; }
+.poster:hover .pixelMark i:nth-child(odd) { transform: translateY(-4px); }
+.faces i:nth-child(2), .faces i:nth-child(5) { background: #ff5038; }
+.ramp i:nth-child(1), .ramp i:nth-child(2), .ramp i:nth-child(6) { visibility: hidden; }
+.signal i:nth-child(1), .signal i:nth-child(3), .signal i:nth-child(5) { transform: translateY(6px); }
+
+@media (max-width: 900px) and (min-width: 769px) { .posters { grid-template-columns: 1fr; } .poster { min-height: 72svh; } }
+@media (max-width: 768px) {
+  .root { margin: 10px; }
+  .heading { min-height: 82svh; padding: 24px 20px; border-radius: 20px; }
+  .heading h2 { font-size: clamp(55px, 18vw, 82px); }
+  .bigPixel { right: 7%; bottom: 8%; grid-template-columns: repeat(3, 34px); }
+  .posters { grid-template-columns: 1fr; gap: 14px; padding-top: 14px; }
+  .poster { grid-template-rows: auto minmax(0, 54%) 1fr; min-height: 78svh; border-radius: 20px; }
+  .poster > header { padding: 20px 18px; }
+  .poster h3 { font-size: clamp(43px, 13vw, 58px); }
+  .copy { padding: 18px; }
+  .copy p { font-size: 15px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .heading, .heading h2, .bigPixel i, .poster, .poster img, .pixelMark { opacity: 1 !important; transform: none !important; clip-path: none !important; }
+  .poster { transition: none; will-change: auto; }
+  .poster img, .pixelMark i { transition: none; }
+}

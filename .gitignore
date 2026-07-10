@@ -7,3 +7,4 @@ dist/
 node_modules/
 output/
 tmp/
+docs/design-references/
