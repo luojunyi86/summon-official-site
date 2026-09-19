@@ -8,6 +8,7 @@ export type ImageItem = {
 
 export type ServiceItem = {
   id: string;
+  category: "ticket" | "course" | "membership";
   title: string;
   subtitle: string;
   duration: string;
@@ -16,6 +17,27 @@ export type ServiceItem = {
   includes: string[];
   imageSet: string[];
   ctaLabel: string;
+  ruleNote: string;
+};
+
+export type EntryNoticeItem = {
+  id: string;
+  number: string;
+  title: string;
+  text: string;
+};
+
+export type VenueRuleSection = {
+  id: string;
+  number: number;
+  title: string;
+  articles: string[];
+};
+
+export type VenueRulePart = {
+  id: string;
+  title: string;
+  sections: VenueRuleSection[];
 };
 
 export type FaqItem = {
