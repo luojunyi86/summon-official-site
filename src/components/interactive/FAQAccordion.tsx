@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Plus } from "lucide-react";
+import { Link } from "react-router-dom";
 import type { FaqItem } from "../../types";
 
 export function FAQAccordion({ items }: { items: FaqItem[] }) {
@@ -27,6 +28,7 @@ export function FAQAccordion({ items }: { items: FaqItem[] }) {
                   transition={{ duration: 0.24, ease: "easeOut" }}
                 >
                   <p>{item.answer}</p>
+                  {item.href && item.linkLabel ? <Link to={item.href}>{item.linkLabel} →</Link> : null}
                 </motion.div>
               ) : null}
             </AnimatePresence>

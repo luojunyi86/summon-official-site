@@ -45,6 +45,8 @@ export type FaqItem = {
   category: string;
   question: string;
   answer: string;
+  href?: string;
+  linkLabel?: string;
 };
 
 export type CommunityItem = {

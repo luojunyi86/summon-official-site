@@ -4,6 +4,7 @@ import { motion, useMotionValueEvent, useReducedMotion, useScroll } from "framer
 import { ArrowRight, Camera, CheckCircle2, MapPin, Moon, Sparkles, Train, UsersRound } from "lucide-react";
 import { FAQAccordion } from "../components/interactive/FAQAccordion";
 import { Footer } from "../components/layout/Footer";
+import { ServiceSelector } from "../components/sections/ServiceSelector";
 import { ButtonLink } from "../components/ui/ButtonLink";
 import { Reveal } from "../components/ui/Reveal";
 import type { BookingOutletContext } from "../layouts/MainLayout";
@@ -111,6 +112,7 @@ const spaceFaqs: FaqItem[] = [
   { id: "brand", category: "Collaboration", question: "Can brands use the space?", answer: "Yes. SUMMONSPACE can support pop-ups, small events, product drops and skate-related collaborations." },
   { id: "shoot", category: "Content", question: "Can we shoot content here?", answer: "Yes. The space can be used for product photos, short videos, event content and skate visuals. Commercial shoots should be confirmed in advance." },
   { id: "metro", category: "Location", question: "How do I get there?", answer: "Take the metro to Hanxi Changlong Station, Exit G. SUMMON is located at Times Fanghuali, CR8-L1." },
+  { id: "venue-rules", category: "Rules", question: "在哪里查看场地规则与进场须知？", answer: "购票或课程核销前，请阅读 SUMMON 场地运营与使用规则 V2.0 及进场须知。", href: "/summon-space/venue-rules", linkLabel: "打开规则文件" },
 ];
 
 function SpaceCtaRow({ onBook }: { onBook: () => void }) {
@@ -314,6 +316,16 @@ export function SummonSpace() {
           </div>
         </section>
       </Reveal>
+
+      <Reveal>
+        <section className="section space-access-heading" aria-labelledby="space-access-title">
+          <p className="eyebrow">Tickets / Courses / Membership</p>
+          <h2 id="space-access-title">门票、课程套餐与会员月卡</h2>
+          <p>先选择使用方式，再按当前购买页面或前台付款前确认的信息核对价格、有效期、可用时段和退改条件。</p>
+        </section>
+      </Reveal>
+
+      <ServiceSelector onBook={openWechat} />
 
       <Reveal>
         <section className="section space-faq faq-section">

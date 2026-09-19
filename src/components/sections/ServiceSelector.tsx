@@ -8,21 +8,22 @@ export function ServiceSelector({ onBook }: { onBook: () => void }) {
   const active = services.find((service) => service.id === activeId) ?? services[0];
 
   return (
-    <section className="section service-selector">
+    <section className="section service-selector" aria-labelledby="service-selector-title">
       <div className="service-banner">
         <span>↓</span>
-        <h2>Choose your way to skate</h2>
+        <h2 id="service-selector-title">门票、课程套餐与会员月卡</h2>
         <span>↓</span>
       </div>
       <div className="service-layout">
-        <div className="service-tabs">
+        <div className="service-tabs" role="tablist" aria-label="门票课程与会员方案">
           {services.map((service) => (
-            <button key={service.id} type="button" className={service.id === activeId ? "is-active" : ""} onClick={() => setActiveId(service.id)}>
+            <button key={service.id} type="button" role="tab" aria-selected={service.id === activeId} className={service.id === activeId ? "is-active" : ""} onClick={() => setActiveId(service.id)}>
+              <small>{service.category === "ticket" ? "门票" : service.category === "course" ? "课程" : "会员"}</small>
               <strong>{service.title}</strong>
               <span>{service.duration}</span>
             </button>
           ))}
-          <ButtonLink variant="purple" onClick={onBook}>Book your Session</ButtonLink>
+          <ButtonLink variant="purple" onClick={onBook}>微信咨询全部方案</ButtonLink>
           <p>添加微信 {active ? "summonhb" : ""}</p>
         </div>
 
@@ -37,6 +38,7 @@ export function ServiceSelector({ onBook }: { onBook: () => void }) {
               <strong>{active.subtitle}</strong>
               {active.description.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
               <span className="price-pill">{active.priceLabel}</span>
+              <p className="service-rule-note">{active.ruleNote}</p>
             </div>
             <aside className="service-includes">
               <p>Session includes</p>
